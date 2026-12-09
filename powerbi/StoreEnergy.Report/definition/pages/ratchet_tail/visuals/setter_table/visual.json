@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "setter_table",
+  "position": {
+    "x": 640,
+    "y": 370,
+    "z": 0,
+    "height": 330,
+    "width": 620
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSetter"
+                    }
+                  },
+                  "Property": "read_date"
+                }
+              },
+              "queryRef": "FactSetter.read_date",
+              "nativeQueryRef": "read_date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSetter"
+                    }
+                  },
+                  "Property": "setter_kind"
+                }
+              },
+              "queryRef": "FactSetter.setter_kind",
+              "nativeQueryRef": "setter_kind"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSetter"
+                    }
+                  },
+                  "Property": "setter_interval_local"
+                }
+              },
+              "queryRef": "FactSetter.setter_interval_local",
+              "nativeQueryRef": "setter_interval_local"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSetter"
+                    }
+                  },
+                  "Property": "setter_kw"
+                }
+              },
+              "queryRef": "FactSetter.setter_kw",
+              "nativeQueryRef": "setter_kw"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSetter"
+                    }
+                  },
+                  "Property": "Setter Premium"
+                }
+              },
+              "queryRef": "FactSetter.Setter Premium",
+              "nativeQueryRef": "Setter Premium"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

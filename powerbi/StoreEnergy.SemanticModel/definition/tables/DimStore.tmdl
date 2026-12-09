@@ -1,0 +1,30 @@
+table DimStore
+	lineageTag: 63d38d27-c8a6-5954-a2a1-b6443a3e51b2
+
+	column store_id
+		dataType: string
+		lineageTag: 3ab78306-202a-554f-81ec-eae173aaadf0
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column store_name
+		dataType: string
+		lineageTag: 572f958f-bd5e-58a6-a837-1456b4c0c46b
+		summarizeBy: none
+		sourceColumn: store_name
+
+	column opened_date
+		dataType: dateTime
+		lineageTag: 12e57871-261b-5fcc-ba3e-471054aaef35
+		summarizeBy: none
+		sourceColumn: opened_date
+
+	partition DimStore = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "DimStore.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"store_id", type text}, {"store_name", type text}, {"opened_date", type date}}, "en-US")
+				in
+					Typed

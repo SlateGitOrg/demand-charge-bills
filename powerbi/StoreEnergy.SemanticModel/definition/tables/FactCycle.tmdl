@@ -1,0 +1,160 @@
+table FactCycle
+	lineageTag: aafdb203-fdbb-5415-9023-7329a27195a9
+
+	column cycle_id
+		dataType: string
+		lineageTag: 98a59ea4-1f9a-52f4-a6ad-109d51daa990
+		summarizeBy: none
+		sourceColumn: cycle_id
+
+	column store_id
+		dataType: string
+		lineageTag: 58f11e04-f674-50c4-a607-d7a67c760a57
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column read_date
+		dataType: dateTime
+		lineageTag: 16cb379f-17d5-5480-b8e5-01ec5697571f
+		summarizeBy: none
+		sourceColumn: read_date
+
+	column hours
+		dataType: double
+		lineageTag: 708aa2d3-3bef-5fc0-a0cb-bfd7171e89c4
+		summarizeBy: none
+		sourceColumn: hours
+
+	column kwh_on_peak
+		dataType: double
+		lineageTag: e1cde229-0327-555a-b081-f6b27c10645e
+		summarizeBy: sum
+		sourceColumn: kwh_on_peak
+
+	column kwh_off_peak
+		dataType: double
+		lineageTag: fc7d6a34-7162-58c5-989b-2ca97e45276a
+		summarizeBy: sum
+		sourceColumn: kwh_off_peak
+
+	column kwh_total
+		dataType: double
+		lineageTag: 764b7d6c-28d9-53a8-9f55-c1ded4778d40
+		summarizeBy: sum
+		sourceColumn: kwh_total
+
+	column peak_kw
+		dataType: double
+		lineageTag: d4ebdf2d-0908-5e7c-b482-1ad03f504f8d
+		summarizeBy: none
+		sourceColumn: peak_kw
+
+	column summer_on_peak_kw
+		dataType: double
+		lineageTag: 8d9ae1a1-802c-5fc4-8a48-97c0edd39509
+		summarizeBy: none
+		sourceColumn: summer_on_peak_kw
+
+	column ratchet_kw
+		dataType: double
+		lineageTag: 7dee586f-035d-568e-b8c1-20b6c284265d
+		summarizeBy: none
+		sourceColumn: ratchet_kw
+
+	column billed_kw
+		dataType: double
+		lineageTag: 3ac2806a-06fd-577c-ba34-a9ac465d1b4b
+		summarizeBy: none
+		sourceColumn: billed_kw
+
+	column ratchet_binds
+		dataType: boolean
+		lineageTag: ad1c0a4e-abc2-5863-b92d-91254da91680
+		summarizeBy: none
+		sourceColumn: ratchet_binds
+
+	column energy_charge
+		dataType: double
+		lineageTag: a96f3ee0-2a75-57d5-9648-f45213796dc5
+		summarizeBy: sum
+		sourceColumn: energy_charge
+
+	column demand_charge
+		dataType: double
+		lineageTag: c5015549-d066-52b6-8b20-fb6af5d89be7
+		summarizeBy: sum
+		sourceColumn: demand_charge
+
+	column customer_charge
+		dataType: double
+		lineageTag: e120e1d9-7b54-532f-81a7-f5718991d7f1
+		summarizeBy: sum
+		sourceColumn: customer_charge
+
+	column total_charge
+		dataType: double
+		lineageTag: d2e59e84-92cf-5cb7-85a6-29161a4a1541
+		summarizeBy: sum
+		sourceColumn: total_charge
+
+	column ratchet_premium
+		dataType: double
+		lineageTag: 97ee3c9e-53b1-54e7-8ca4-fa77e9580d9c
+		summarizeBy: sum
+		sourceColumn: ratchet_premium
+
+	column load_factor
+		dataType: double
+		lineageTag: 1d4bc211-79d6-5e05-aecb-a4519f7187fe
+		summarizeBy: none
+		sourceColumn: load_factor
+
+	/// Billed energy in kWh.
+	measure 'Energy kWh' = SUM(FactCycle[kwh_total])
+		formatString: #,0
+		lineageTag: bbc31456-9d88-548a-afb9-88a0b3dee4a3
+
+	/// Time-of-use energy charges in dollars.
+	measure 'Energy Charge' = SUM(FactCycle[energy_charge])
+		formatString: $#,0.00
+		lineageTag: f1739904-eb89-5ee2-8ab5-970d9596acab
+
+	/// Billed demand kW times the demand rate, in dollars.
+	measure 'Demand Charge' = SUM(FactCycle[demand_charge])
+		formatString: $#,0.00
+		lineageTag: 1f051cd3-c9d2-5290-a773-2b8fb5d3dfa3
+
+	/// Dollars paid for demand above the cycle's actual peak because of the ratchet.
+	measure 'Ratchet Premium' = SUM(FactCycle[ratchet_premium])
+		formatString: $#,0.00
+		lineageTag: 9e3a02ad-dd0a-5ab0-bba1-b022cab6b020
+
+	/// Highest billed demand among the selected cycles. Demand is never summed.
+	measure 'Billed Demand kW' = MAXX(FactCycle, FactCycle[billed_kw])
+		formatString: #,0.0
+		lineageTag: 27293a17-e142-5712-92c8-212ef8192a21
+
+	/// Highest actual 15-minute demand among the selected cycles.
+	measure 'Peak kW' = MAX(FactCycle[peak_kw])
+		formatString: #,0.0
+		lineageTag: 73ce3e39-b58b-5060-990e-8041524f07a8
+
+	/// Average kW over peak kW, weighted by cycle hours.
+	measure 'Load Factor %' = DIVIDE(SUMX(FactCycle, FactCycle[load_factor] * FactCycle[hours]), SUM(FactCycle[hours]))
+		formatString: 0.0%
+		lineageTag: aefed371-c572-5bc2-b8b5-84bed36f7736
+
+	/// Demand charges as a share of the total bill.
+	measure 'Demand Share %' = DIVIDE([Demand Charge], SUM(FactCycle[total_charge]))
+		formatString: 0.0%
+		lineageTag: b278628d-63cd-51b5-8421-635c0cdc1445
+
+	partition FactCycle = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "FactCycle.csv"), [Delimiter=",", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"cycle_id", type text}, {"store_id", type text}, {"read_date", type date}, {"hours", type number}, {"kwh_on_peak", type number}, {"kwh_off_peak", type number}, {"kwh_total", type number}, {"peak_kw", type number}, {"summer_on_peak_kw", type number}, {"ratchet_kw", type number}, {"billed_kw", type number}, {"ratchet_binds", type logical}, {"energy_charge", type number}, {"demand_charge", type number}, {"customer_charge", type number}, {"total_charge", type number}, {"ratchet_premium", type number}, {"load_factor", type number}}, "en-US")
+				in
+					Typed

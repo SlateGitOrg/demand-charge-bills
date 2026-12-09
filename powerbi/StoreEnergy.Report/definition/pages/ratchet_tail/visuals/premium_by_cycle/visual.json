@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "premium_by_cycle",
+  "position": {
+    "x": 20,
+    "y": 370,
+    "z": 0,
+    "height": 330,
+    "width": 600
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCycle"
+                    }
+                  },
+                  "Property": "cycle_number"
+                }
+              },
+              "queryRef": "DimCycle.cycle_number",
+              "nativeQueryRef": "cycle_number"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCycle"
+                    }
+                  },
+                  "Property": "Ratchet Premium"
+                }
+              },
+              "queryRef": "FactCycle.Ratchet Premium",
+              "nativeQueryRef": "Ratchet Premium"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

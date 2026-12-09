@@ -1,0 +1,71 @@
+table FactShaveValue
+	lineageTag: 3c3fef60-1f9e-51e8-9d15-04b63471d4b1
+
+	column candidate_id
+		dataType: string
+		lineageTag: 6ee8c8a9-fe2e-5b32-8c21-522171a41658
+		summarizeBy: none
+		sourceColumn: candidate_id
+
+	column store_id
+		dataType: string
+		lineageTag: c1aa6fc3-a381-524e-83ee-211558784120
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column cycle_id
+		dataType: string
+		lineageTag: be1abb9b-d4b7-555e-9bcc-d5974037b3c4
+		summarizeBy: none
+		sourceColumn: cycle_id
+
+	column interval_local
+		dataType: string
+		lineageTag: 0a9c6739-53c4-5f3b-98ae-ea2a3a5b4de9
+		summarizeBy: none
+		sourceColumn: interval_local
+
+	column interval_utc
+		dataType: dateTime
+		lineageTag: c9b10905-d008-58a7-b1ca-1261751c1f65
+		summarizeBy: none
+		sourceColumn: interval_utc
+
+	column interval_kw
+		dataType: double
+		lineageTag: f5de2aed-ff74-5c45-8e47-8860852ceb94
+		summarizeBy: none
+		sourceColumn: interval_kw
+
+	column value_usd
+		dataType: double
+		lineageTag: fc6d0ada-a215-58dd-b554-51760a6a18e7
+		summarizeBy: sum
+		sourceColumn: value_usd
+
+	column cycles_affected
+		dataType: int64
+		lineageTag: 097eada5-bfc5-5dd7-beee-6dff83f8a8b3
+		summarizeBy: none
+		sourceColumn: cycles_affected
+
+	column rank_in_store
+		dataType: int64
+		lineageTag: dd4d4e9e-7b08-5d5d-8a5e-b291d79873b4
+		summarizeBy: none
+		sourceColumn: rank_in_store
+
+	/// Dollars saved across all affected bills by shaving 1 kW from the candidate interval. Each row is a separate what-if; rows that share a ratchet chain overlap, so a total over several rows is not an achievable saving.
+	measure 'Shave Value' = SUM(FactShaveValue[value_usd])
+		formatString: $#,0.00
+		lineageTag: f786eb84-faaf-5818-97d9-f31e0a16f9fb
+
+	partition FactShaveValue = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "FactShaveValue.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"candidate_id", type text}, {"store_id", type text}, {"cycle_id", type text}, {"interval_local", type text}, {"interval_utc", type datetime}, {"interval_kw", type number}, {"value_usd", type number}, {"cycles_affected", Int64.Type}, {"rank_in_store", Int64.Type}}, "en-US")
+				in
+					Typed

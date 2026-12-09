@@ -1,0 +1,15 @@
+relationship 30d5ecb0-9019-5d0b-aeac-bb5314578c47
+	fromColumn: DimCycle.store_id
+	toColumn: DimStore.store_id
+
+relationship ea7839b4-ca93-530c-ac27-007d85c4701e
+	fromColumn: FactCycle.cycle_id
+	toColumn: DimCycle.cycle_id
+
+relationship c8497ffc-43c9-5467-b1ec-7d12bb543304
+	fromColumn: FactSetter.cycle_id
+	toColumn: DimCycle.cycle_id
+
+relationship 36cc687a-a2b5-59bb-b548-7fa477dfc0bf
+	fromColumn: FactShaveValue.cycle_id
+	toColumn: DimCycle.cycle_id

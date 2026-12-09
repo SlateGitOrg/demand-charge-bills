@@ -1,0 +1,69 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "charges_by_cycle",
+  "position": {
+    "x": 20,
+    "y": 150,
+    "z": 0,
+    "height": 270,
+    "width": 1240
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCycle"
+                    }
+                  },
+                  "Property": "cycle_number"
+                }
+              },
+              "queryRef": "DimCycle.cycle_number",
+              "nativeQueryRef": "cycle_number"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCycle"
+                    }
+                  },
+                  "Property": "Energy Charge"
+                }
+              },
+              "queryRef": "FactCycle.Energy Charge",
+              "nativeQueryRef": "Energy Charge"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCycle"
+                    }
+                  },
+                  "Property": "Demand Charge"
+                }
+              },
+              "queryRef": "FactCycle.Demand Charge",
+              "nativeQueryRef": "Demand Charge"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

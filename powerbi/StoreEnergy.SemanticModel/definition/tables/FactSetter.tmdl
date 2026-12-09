@@ -1,0 +1,77 @@
+table FactSetter
+	lineageTag: 79ca8632-8249-5db5-bd56-fc188f90a06c
+
+	column cycle_id
+		dataType: string
+		lineageTag: bb16d151-71cc-59ee-8f18-94ef499643a1
+		summarizeBy: none
+		sourceColumn: cycle_id
+
+	column store_id
+		dataType: string
+		lineageTag: 979f238a-e735-5372-8c2e-68bdf29ca1fb
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column read_date
+		dataType: dateTime
+		lineageTag: 3f0d63a4-1f36-5fa0-890e-e75cfda6a094
+		summarizeBy: none
+		sourceColumn: read_date
+
+	column setter_kind
+		dataType: string
+		lineageTag: 52e3c709-d69a-5750-810a-fa9bad40f115
+		summarizeBy: none
+		sourceColumn: setter_kind
+
+	column setter_interval_local
+		dataType: string
+		lineageTag: 33fb4a87-a3dd-5291-a01a-02161a8ced34
+		summarizeBy: none
+		sourceColumn: setter_interval_local
+
+	column setter_interval_utc
+		dataType: dateTime
+		lineageTag: 4271ccda-cfed-5d8e-98fa-f4c1e6d9eaad
+		summarizeBy: none
+		sourceColumn: setter_interval_utc
+
+	column setter_cycle_id
+		dataType: string
+		lineageTag: 095ec62f-92b4-5e03-baae-90040cd80800
+		summarizeBy: none
+		sourceColumn: setter_cycle_id
+
+	column setter_kw
+		dataType: double
+		lineageTag: bfa5e0f0-f632-5a21-9ac9-d7cdb5e9fb8a
+		summarizeBy: none
+		sourceColumn: setter_kw
+
+	column billed_kw
+		dataType: double
+		lineageTag: 8abe6457-d4e1-5201-9cc0-a562f9538af0
+		summarizeBy: none
+		sourceColumn: billed_kw
+
+	column ratchet_premium
+		dataType: double
+		lineageTag: 4dfb7dcf-5941-581a-ae06-49d82c264671
+		summarizeBy: sum
+		sourceColumn: ratchet_premium
+
+	/// Ratchet premium of the bills a setter row describes. Unlike Ratchet Premium it is measured on FactSetter, so a setter table shows each bill's own premium.
+	measure 'Setter Premium' = SUM(FactSetter[ratchet_premium])
+		formatString: $#,0.00
+		lineageTag: af24c64c-b3dd-55c3-9f25-e01579b99d07
+
+	partition FactSetter = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "FactSetter.csv"), [Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"cycle_id", type text}, {"store_id", type text}, {"read_date", type date}, {"setter_kind", type text}, {"setter_interval_local", type text}, {"setter_interval_utc", type datetime}, {"setter_cycle_id", type text}, {"setter_kw", type number}, {"billed_kw", type number}, {"ratchet_premium", type number}}, "en-US")
+				in
+					Typed

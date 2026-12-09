@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "shave_table",
+  "position": {
+    "x": 20,
+    "y": 440,
+    "z": 0,
+    "height": 260,
+    "width": 1240
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactShaveValue"
+                    }
+                  },
+                  "Property": "rank_in_store"
+                }
+              },
+              "queryRef": "FactShaveValue.rank_in_store",
+              "nativeQueryRef": "rank_in_store"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactShaveValue"
+                    }
+                  },
+                  "Property": "interval_local"
+                }
+              },
+              "queryRef": "FactShaveValue.interval_local",
+              "nativeQueryRef": "interval_local"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactShaveValue"
+                    }
+                  },
+                  "Property": "interval_kw"
+                }
+              },
+              "queryRef": "FactShaveValue.interval_kw",
+              "nativeQueryRef": "interval_kw"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactShaveValue"
+                    }
+                  },
+                  "Property": "cycles_affected"
+                }
+              },
+              "queryRef": "FactShaveValue.cycles_affected",
+              "nativeQueryRef": "cycles_affected"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactShaveValue"
+                    }
+                  },
+                  "Property": "Shave Value"
+                }
+              },
+              "queryRef": "FactShaveValue.Shave Value",
+              "nativeQueryRef": "Shave Value"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

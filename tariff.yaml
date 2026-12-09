@@ -1,0 +1,48 @@
+# Commercial time-of-use tariff with a demand ratchet.
+name: Regional general service, time-of-use with demand ratchet
+timezone: America/Chicago
+
+# Months in which the on-peak window applies.
+summer_months: [6, 7, 8, 9]
+
+# Weekday on-peak window in local clock time, [start, end). Applies in summer months only.
+on_peak:
+  start: "12:00"
+  end: "18:00"
+
+# Dates treated as weekends for the on-peak window.
+holidays:
+  - 2023-01-02
+  - 2023-05-29
+  - 2023-07-04
+  - 2023-09-04
+  - 2023-11-23
+  - 2023-12-25
+  - 2024-01-01
+  - 2024-05-27
+  - 2024-07-04
+  - 2024-09-02
+  - 2024-11-28
+  - 2024-12-25
+  - 2025-01-01
+  - 2025-05-26
+  - 2025-07-04
+  - 2025-09-01
+  - 2025-11-27
+  - 2025-12-25
+
+# Dollars per kWh by period.
+energy_rates:
+  on_peak: 0.1180
+  off_peak: 0.0640
+
+# Dollars per kW of billed demand.
+demand_rate: 15.00
+
+# Billed demand is at least this percentage of the highest summer on-peak peak
+# in the preceding `ratchet_lookback` billing cycles.
+ratchet_percent: 80
+ratchet_lookback: 11
+
+# Dollars per billing cycle.
+customer_charge: 85.00

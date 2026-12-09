@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "bill_table",
+  "position": {
+    "x": 20,
+    "y": 440,
+    "z": 0,
+    "height": 260,
+    "width": 1240
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCycle"
+                    }
+                  },
+                  "Property": "read_date"
+                }
+              },
+              "queryRef": "FactCycle.read_date",
+              "nativeQueryRef": "read_date"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCycle"
+                    }
+                  },
+                  "Property": "Energy kWh"
+                }
+              },
+              "queryRef": "FactCycle.Energy kWh",
+              "nativeQueryRef": "Energy kWh"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCycle"
+                    }
+                  },
+                  "Property": "Peak kW"
+                }
+              },
+              "queryRef": "FactCycle.Peak kW",
+              "nativeQueryRef": "Peak kW"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCycle"
+                    }
+                  },
+                  "Property": "Billed Demand kW"
+                }
+              },
+              "queryRef": "FactCycle.Billed Demand kW",
+              "nativeQueryRef": "Billed Demand kW"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCycle"
+                    }
+                  },
+                  "Property": "Demand Charge"
+                }
+              },
+              "queryRef": "FactCycle.Demand Charge",
+              "nativeQueryRef": "Demand Charge"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCycle"
+                    }
+                  },
+                  "Property": "Load Factor %"
+                }
+              },
+              "queryRef": "FactCycle.Load Factor %",
+              "nativeQueryRef": "Load Factor %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

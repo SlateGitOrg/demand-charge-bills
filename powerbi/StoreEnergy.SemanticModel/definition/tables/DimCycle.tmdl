@@ -1,0 +1,48 @@
+table DimCycle
+	lineageTag: 87b004a3-7e69-554a-aa8d-3145e0d3f84f
+
+	column cycle_id
+		dataType: string
+		lineageTag: 2e8a8368-b3c4-5188-b5d5-1cfdef4f78d8
+		summarizeBy: none
+		sourceColumn: cycle_id
+
+	column store_id
+		dataType: string
+		lineageTag: 1e39419d-7283-538f-ae51-37f4d0358833
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column cycle_number
+		dataType: int64
+		lineageTag: 8e45e243-33d2-5655-a8a9-5b8a533fe061
+		summarizeBy: none
+		sourceColumn: cycle_number
+
+	column cycle_start
+		dataType: dateTime
+		lineageTag: 1acdb620-26b5-5ffc-8064-881a3d0724a5
+		summarizeBy: none
+		sourceColumn: cycle_start
+
+	column read_date
+		dataType: dateTime
+		lineageTag: d4d123ff-85ed-589b-b96d-28926403c76e
+		summarizeBy: none
+		sourceColumn: read_date
+
+	column days
+		dataType: int64
+		lineageTag: 84dce1cb-d3d5-51c7-ae5e-5d56fe2fab3a
+		summarizeBy: none
+		sourceColumn: days
+
+	partition DimCycle = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "DimCycle.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"cycle_id", type text}, {"store_id", type text}, {"cycle_number", Int64.Type}, {"cycle_start", type date}, {"read_date", type date}, {"days", Int64.Type}}, "en-US")
+				in
+					Typed
